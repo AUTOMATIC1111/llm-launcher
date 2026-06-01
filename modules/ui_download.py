@@ -219,7 +219,7 @@ class HuggingfaceDownloader:
                         task.is_junk = True
                         break
 
-                task.progress.advance(initial_size)
+                task.progress.advance(initial_size - task.progress.done)
 
                 headers = {"Range": f"bytes={initial_size}-"} if initial_size else {}
                 if 0 < task.total_size <= initial_size:
