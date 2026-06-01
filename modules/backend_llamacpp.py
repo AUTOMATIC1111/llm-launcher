@@ -19,7 +19,7 @@ class BackendLlamacpp(backend.BackendBase):
         return output_reader_llamacpp.ReaderLlamacpp(self.server_process.stdout)
 
     def detect_started_line(self, line):
-        if "starting the main loop" not in line:
+        if "server is listening on" not in line:
             return False
 
         self.access_url = utils.extract_url(line)
